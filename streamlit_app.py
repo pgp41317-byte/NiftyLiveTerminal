@@ -1,6 +1,5 @@
 import streamlit as st
 import streamlit.components.v1 as components
-from streamlit_autorefresh import st_autorefresh
 import subprocess
 import sys
 import os
@@ -33,7 +32,12 @@ header, footer {
 """, unsafe_allow_html=True)
 
 # Refresh Streamlit app every 60 seconds
-st_autorefresh(interval=60 * 1000, key="auto_refresh")
+st.markdown(
+    """
+    <meta http-equiv="refresh" content="60">
+    """,
+    unsafe_allow_html=True
+)
 
 # Run main.py to regenerate BOTH HTML files
 with st.spinner("Refreshing live market data..."):
